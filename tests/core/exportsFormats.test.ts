@@ -66,12 +66,15 @@ describe('rules P5/I7: safe report formats share metadata and privacy allowlist'
     const report = await exampleReport();
     report.unresolved.set('no_identity', 1);
     report.complete = false;
+    expect(toCsv(report)).toContain('America/New_York');
+    expect(toCsv(report)).toContain('no_price_row');
+    expect(toCsv(report)).toContain('no_identity');
+    expect(toMarkdown(report)).toContain('America/New\\_York');
+    expect(toMarkdown(report)).toContain('no\\_price\\_row');
+    expect(toMarkdown(report)).toContain('no\\_identity');
     for (const text of [toCsv(report), toMarkdown(report)]) {
-      expect(text).toContain('America/New_York');
       expect(text).toContain('2026-10-14');
       expect(text).toContain(report.metadata.priceTableDigest);
-      expect(text).toContain('no_price_row');
-      expect(text).toContain('no_identity');
       expect(text).toContain('false');
       expect(text).not.toContain('/synthetic/a');
     }

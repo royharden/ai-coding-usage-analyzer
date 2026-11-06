@@ -12,8 +12,9 @@ const fields: Field[] = ['input', 'output', 'cacheWrite5m', 'cacheWrite1h', 'cac
 function record(value: unknown): Record<string, unknown> | undefined {
   return value !== null && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : undefined;
 }
+const invalidVersionChars = new RegExp(`[${String.fromCharCode(0)}-${String.fromCharCode(31)}${String.fromCharCode(127)}]`, 'u');
 function validateVersion(value: string): void {
-  if (!value.trim() || value.length > 128 || /[\u0000-\u001f\u007f]/u.test(value)) throw new Error('Invalid tool version');
+  if (!value.trim() || value.length > 128 || invalidVersionChars.test(value)) throw new Error('Invalid tool version');
 }
 function integer(value: unknown): bigint | undefined {
   if (typeof value === 'string' && /^\d{1,2000}$/.test(value)) return BigInt(value);

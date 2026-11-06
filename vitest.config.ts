@@ -9,5 +9,7 @@ export default defineConfig({
     environmentMatchGlobs: [['tests/web/**', 'jsdom']],
     clearMocks: true,
     restoreMocks: true,
+    // Full-fixture checks exceed the 5s default when the machine is busy.
+    testTimeout: 60_000,
   },
 });

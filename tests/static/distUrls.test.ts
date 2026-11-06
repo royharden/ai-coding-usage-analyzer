@@ -9,7 +9,14 @@ function files(directory: string): string[] {
     : entry.isFile() && /\.(?:html|js|css|json|svg)$/.test(entry.name) ? [join(directory, entry.name)] : []);
 }
 function inertUrl(url: string, prefix: string): boolean {
-  return new Set(['http://www.w3.org/2000/svg', 'http://www.w3.org/1999/xlink', 'http://www.w3.org/XML/1998/namespace']).has(url)
+  return new Set([
+    'http://www.w3.org/2000/svg',
+    'http://www.w3.org/1999/xlink',
+    'http://www.w3.org/XML/1998/namespace',
+    // React DOM embeds these namespace identifiers. They are not requests.
+    'http://www.w3.org/1998/Math/MathML',
+    'http://www.w3.org/1999/xhtml',
+  ]).has(url)
     || /^https:\/\/react\.dev\/errors\/\d+(?:\?[^\s"'<>]*)?$/.test(url)
     || /^https?:\/\/reactjs\.org\/docs\/error-decoder\.html\?invariant=/.test(url)
     // Only an immediately preceding JSON field proves provenance data. Never allow a domain globally.

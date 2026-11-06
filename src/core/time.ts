@@ -18,16 +18,24 @@ export function validateFilters(tz: string, since?: string, until?: string): Fil
 export function dayKey(tsMs: number, tz: string): string {
   return makeDayKey(tz)(tsMs);
 }
+function offsetMinutes(tsMs: number, tz: string, formatter: Intl.DateTimeFormat): number {
+  const name = formatter.formatToParts(tsMs).find(part => part.type === 'timeZoneName')?.value ?? '';
+  const match = /(?:GMT|UTC)(?:([+-])(\d{1,2})(?::?(\d{2}))?)?/.exec(name);
+  if (!match?.[1]) return 0;
+  const sign = match[1] === '-' ? -1 : 1;
+  return sign * (Number(match[2]) * 60 + Number(match[3] ?? '0'));
+}
 export function makeDayKey(tz: string): (tsMs: number) => string {
-  const formatter = new Intl.DateTimeFormat('en-US-u-ca-iso8601-nu-latn', {
-    timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', era: 'short',
-  });
+  // ICU's iso8601 numeric year renders astronomical year 0 as year 1 and omits the era.
+  // Apply the zone offset, then read UTC calendar fields so year 0 and year 10000 stay intact.
+  const formatter = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset', hour: '2-digit' });
   return tsMs => {
-    const parts = formatter.formatToParts(tsMs);
-    const value = (kind: Intl.DateTimeFormatPartTypes): string => parts.find(part => part.type === kind)?.value ?? '';
-    const year = value('era') === 'BC' ? 1 - Number(value('year')) : Number(value('year'));
+    const shifted = new Date(tsMs + offsetMinutes(tsMs, tz, formatter) * 60_000);
+    const year = shifted.getUTCFullYear();
     const yearText = year < 0 ? `-${(-year).toString().padStart(4, '0')}` : year.toString().padStart(4, '0');
-    return `${yearText}-${value('month')}-${value('day')}`;
+    const month = (shifted.getUTCMonth() + 1).toString().padStart(2, '0');
+    const day = shifted.getUTCDate().toString().padStart(2, '0');
+    return `${yearText}-${month}-${day}`;
   };
 }
 /** Civil-key comparison equals the inclusive local-day window, including short/long DST days. */

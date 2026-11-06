@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { aggregateEvents } from '../../src/core/aggregate';
+import type { GroupRow } from '../../src/core/types';
 import { validatePriceTable } from '../../src/core/prices';
 import { event } from './helpers';
 import { priceTableText } from './reportHelpers';
@@ -18,10 +19,10 @@ describe('all five event groupings', () => {
     expect(value.groupings.day).toHaveLength(2); expect(value.groupings.project).toHaveLength(2);
     expect(value.groupings.session).toHaveLength(3); expect(value.groupings.model).toHaveLength(3); expect(value.groupings.agent).toHaveLength(2);
     for (const groups of Object.values(value.groupings)) {
-      expect(groups.reduce((sum, row) => sum + row.tokens.input, 0n)).toBe(21n);
-      expect(groups.reduce((sum, row) => sum + row.knownPico, 0n)).toBe(51n);
-      expect(groups.reduce((sum, row) => sum + row.unknownPriceEvents, 0)).toBe(1);
-      expect(groups.reduce((sum, row) => sum + row.events, 0)).toBe(3);
+      expect(groups.reduce((sum: bigint, row: GroupRow) => sum + row.tokens.input, 0n)).toBe(21n);
+      expect(groups.reduce((sum: bigint, row: GroupRow) => sum + row.knownPico, 0n)).toBe(51n);
+      expect(groups.reduce((sum: number, row: GroupRow) => sum + row.unknownPriceEvents, 0)).toBe(1);
+      expect(groups.reduce((sum: number, row: GroupRow) => sum + row.events, 0)).toBe(3);
     }
   });
   it('uses deterministic basename collision ordinals in report rows and exposes full paths only on request', () => {
