@@ -14,9 +14,9 @@ token bucket, cost and behaviour count matches exactly (BigInt, zero tolerance).
 
 ## Current work
 
-Logical project `bolt-ai-coding-usage-analyzer`. The local activation slice is `gdl05-activation-001` on branch `gdl05-activation-001`. Its report is SoftwareFactory `.agent-work/parts89/GDL05-ai-coding-usage-analyzer/REPORT.md`. Hands, Seats, PracticeHub, and SeniorSocial are outside this project.
+Logical project `bolt-ai-coding-usage-analyzer`. The accepted local activation candidate is `019e42147b467c3104b93b9a63b1583608c036c6` on branch `gdl05-activation-001`. The phase B handoff is `docs/PHASE-B-HANDOFF.md`. Hands, Seats, PracticeHub, and SeniorSocial are outside this project.
 
-Do not push, change `origin`, or initialize another repository. Do not copy private transcripts, credentials, or `.chatexports` into this tree. Chat exports for this work go to `C:\Users\Roy Harden\OneDrive\PJ-OD\SoftwareFactory\.chatexports`.
+Do not push, change `origin`, or initialize another repository. Do not copy private transcripts, credentials, or `.chatexports` into this tree. The private export root is the outer shell `C:\Users\Roy Harden\OneDrive\PJ-OD\Bolt.New\ai-coding-usage-analyzer\.chatexports`. A Factory coordination seat also writes the same exact session to `C:\Users\Roy Harden\OneDrive\PJ-OD\SoftwareFactory\.chatexports`. Do not rewrite the outer-shell destination.
 
 Canonical skills are referenced here and are not mirrored into this public repository:
 
@@ -35,7 +35,7 @@ reporting, and at the next available execution step when the last verified expor
 is older than 10 minutes (configurable). On a user status request, refresh if stale.
 
     xexport current --source <claude|codex|cursor|grok|antigravity> --session-id "<exact own session id>" \
-        --format html --mode append --out "C:\Users\Roy Harden\OneDrive\PJ-OD\SoftwareFactory\.chatexports"
+        --format both --mode append --out "C:\Users\Roy Harden\OneDrive\PJ-OD\Bolt.New\ai-coding-usage-analyzer\.chatexports"
 
 - Session id: `CODEX_THREAD_ID` (Codex), `CURSOR_CONVERSATION_ID` (Cursor),
   `CLAUDE_CODE_SESSION_ID` (Claude Code), `GROK_SESSION_ID` (Grok),
@@ -52,7 +52,7 @@ is older than 10 minutes (configurable). On a user status request, refresh if st
   guards. It is not literal line appending; unchanged content is a no-op. Preserve
   guard warnings verbatim, protected originals, and any companion's provenance.
 - For children, require xexport **0.2.2+** on Codex. Parent-driven export is:
-  `xexport subagents --source <claude|codex|cursor|grok|antigravity> --session-id "<exact parent id>" --format html --mode append --out "C:\Users\Roy Harden\OneDrive\PJ-OD\SoftwareFactory\.chatexports"`.
+  `xexport subagents --source <claude|codex|cursor|grok|antigravity> --session-id "<exact parent id>" --format both --mode append --out "C:\Users\Roy Harden\OneDrive\PJ-OD\Bolt.New\ai-coding-usage-analyzer\.chatexports"`.
   Codex discovery includes direct children only; run again for each child with
   children of its own. Verify each returned ID against the explicitly linked child.
 - Native Codex children may self-export when runtime `CODEX_THREAD_ID` matches
@@ -70,6 +70,7 @@ is older than 10 minutes (configurable). On a user status request, refresh if st
   transcripts hold the user's prompts and tool output.
 - Exports are folders under `.chatexports\html\`. To read one, yours or another
   agent's, follow the `xexport-read` skill: page map in `index.html` first, then the
-  `page-NNN.html` files, each sized for one read. Add `--format both` to also keep a
-  single-file Markdown copy.
+  `page-NNN.html` files, each sized for one read. This project requires `--format both`,
+  so the Markdown copy stays beside the HTML folder. A Factory coordination seat also
+  writes that same session to SoftwareFactory `.chatexports`.
 <!-- xexport-auto:end -->
