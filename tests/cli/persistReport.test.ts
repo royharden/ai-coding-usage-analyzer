@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { runCli } from '../../src/cli/main';
 import { fixturePopulationsFromSerialized, type SerializedReport } from '../../src/core/serialize';
-import { comparePopulations, fixturePopulations, loadFixture, repository } from '../../scripts/eval-lib';
+import { comparePopulations, fixturePopulations, loadFixture, object, repository } from '../../scripts/eval-lib';
 
 describe('D01 persisted report read-back', () => {
   it('runs the shipped CLI, reloads the written report, and matches the dev oracle totals', async () => {
@@ -23,10 +23,10 @@ describe('D01 persisted report read-back', () => {
       const reloaded = JSON.parse(await readFile(out, 'utf8')) as SerializedReport;
       const actual = fixturePopulationsFromSerialized(reloaded);
       expect(comparePopulations(fixturePopulations(expected), actual)).toEqual([]);
-      expect(reloaded.tokens.input).toBe(expected.tokens.input);
-      expect(reloaded.tokens.output).toBe(expected.tokens.output);
-      expect(reloaded.cost.knownPico).toBe(expected.cost.knownPico);
-      expect(reloaded.events.total).toBe(expected.events.total);
+      expect(reloaded.tokens.input).toBe(object(expected.tokens).input);
+      expect(reloaded.tokens.output).toBe(object(expected.tokens).output);
+      expect(reloaded.cost.knownPico).toBe(object(expected.cost).knownPico);
+      expect(reloaded.events.total).toBe(object(expected.events).total);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }
