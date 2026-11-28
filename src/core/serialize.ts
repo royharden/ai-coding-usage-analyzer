@@ -90,8 +90,7 @@ export function serializeReport(report: Report) {
 export type SerializedReport = ReturnType<typeof serializeReport>;
 
 /** Exact population seam for M4, independent from fixture identity/traps/price-file inputs. */
-export function toFixturePopulations(report: Report) {
-  const safe = serializeReport(report);
+export function fixturePopulationsFromSerialized(safe: SerializedReport) {
   return {
     tz: safe.metadata.tz, since: safe.metadata.since, until: safe.metadata.until,
     tokens: safe.tokens, tokensByQuality: safe.tokensByQuality,
@@ -103,4 +102,7 @@ export function toFixturePopulations(report: Report) {
     byDay: Object.fromEntries(safe.groupings.day.map(row => [row.key, { tokens: row.tokens, knownPico: row.knownPico, events: row.events }])),
     complete: safe.complete,
   };
+}
+export function toFixturePopulations(report: Report) {
+  return fixturePopulationsFromSerialized(serializeReport(report));
 }

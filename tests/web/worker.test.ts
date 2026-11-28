@@ -12,7 +12,10 @@ async function boot() {
   vi.stubGlobal('postMessage', sent); vi.stubGlobal('onmessage', null);
   vi.stubGlobal('crypto', { subtle: webcrypto.subtle });
   await import('../../src/web/worker');
-  const send = (request: WorkerRequest) => { globalThis.onmessage?.({ data: request } as MessageEvent<WorkerRequest>); };
+  const send = (request: WorkerRequest) => {
+    const notify = globalThis.onmessage;
+    notify?.call(globalThis as unknown as Window, { data: request } as MessageEvent<WorkerRequest>);
+  };
   return { sent, send };
 }
 describe('one import worker and safe report/export boundary', () => {

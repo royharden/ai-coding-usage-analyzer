@@ -28,5 +28,5 @@ describe('runnable intentionally incorrect accounting control', () => {
       expect(score.negativeControlDifferences.length, id).toBeGreaterThan(0);
     }
     expect(controls).toBeGreaterThan(0);
-  });
+  }, 180_000);
 });

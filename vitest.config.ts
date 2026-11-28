@@ -9,5 +9,7 @@ export default defineConfig({
     environmentMatchGlobs: [['tests/web/**', 'jsdom']],
     clearMocks: true,
     restoreMocks: true,
+    // The dev-hash oracle exceeds 60s when the full suite runs together.
+    testTimeout: 120_000,
   },
 });

@@ -49,7 +49,7 @@ export function validateRelations(expected: Expected): void {
   const unknown = object(cost.unknownPriceEvents), events = object(expected.events), cache = object(expected.cacheHit);
   const byDay = Object.values(object(expected.byDay)).map(day => object(day));
   for (const bucket of buckets) {
-    check(Object.values(qualities).reduce((sum, item) => sum + BigInt(String(object(item)[bucket])), 0n) === BigInt(String(tokens[bucket])), `quality ${bucket}`);
+    check(Object.values(qualities).reduce<bigint>((sum, item) => sum + BigInt(String(object(item)[bucket])), 0n) === BigInt(String(tokens[bucket])), `quality ${bucket}`);
     check(byDay.reduce((sum, day) => sum + BigInt(String(object(day.tokens)[bucket])), 0n) === BigInt(String(tokens[bucket])), `day ${bucket}`);
     check(BigInt(String(object(cost.unknownPriceTokens)[bucket])) <= BigInt(String(tokens[bucket])), `unknown ${bucket}`);
   }

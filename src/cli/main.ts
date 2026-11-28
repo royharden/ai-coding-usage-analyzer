@@ -15,7 +15,10 @@ import { walkInputs } from '../node/walk';
 import { CliError, helpText, parseArgs } from './args';
 import type { ArgDefaults, CliArgs } from './args';
 
-function cell(value: string): string { return Array.from(value.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ')).slice(0, 200).join(''); }
+function controlChars(): RegExp {
+  return new RegExp(`[${String.fromCharCode(0)}-${String.fromCharCode(31)}${String.fromCharCode(127)}-${String.fromCharCode(159)}]`, 'g');
+}
+function cell(value: string): string { return Array.from(value.replace(controlChars(), ' ')).slice(0, 200).join(''); }
 function counts(values: ReadonlyMap<string, number>): string {
   return [...values].map(([key, count]) => `${cell(key)}=${count}`).join(', ') || 'none';
 }

@@ -32,7 +32,9 @@ export async function pickDirectory(host: DirectoryPickerHost): Promise<PickResu
     }
     return { kind: 'selected', files };
   } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') return { kind: 'cancelled' };
+    // jsdom's DOMException does not extend Error, so dismissal is identified by name.
+    const name = typeof error === 'object' && error !== null && 'name' in error && typeof error.name === 'string' ? error.name : '';
+    if (name === 'AbortError') return { kind: 'cancelled' };
     // SecurityError is common in embedded frames; a visible compatibility choice remains available.
     return { kind: 'compatibility', reason: 'Folder access is unavailable here. Choose a compatibility folder or individual files.' };
   }

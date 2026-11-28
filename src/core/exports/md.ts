@@ -5,7 +5,7 @@ import { flatFields } from './flat';
 
 // rule 4.7: no raw HTML or log-controlled Markdown syntax; cells remain on one line.
 export function escapeMarkdown(value: string): string {
-  return value.replace(/\\/g, '\\\\').replace(/[\r\n]/g, ' ').replace(/[|`*_\[\]<>#]/g, '\\$&');
+  return value.replace(/\\/g, '\\\\').replace(/[\r\n]/g, ' ').replace(/[|`*_[\]<>#]/g, '\\$&');
 }
 
 // rule P5 / rule I7
